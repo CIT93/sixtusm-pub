@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Job Opportunity Decision Helper</title>
+
+    <!-- updating script tag to add type=module -->
+    <script type="module" src="app.js" defer></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="container">
+
+        <h1>IT Job Opportunity Decision Helper</h1>
+
+        <p>
+            Use this form to enter details about an IT job opportunity and help decide
+            if the position is a good fit for me.
+        </p>
+
+        <!-- Step 6 - Phase 1: Custom Form Validation -->
+        <!-- My thought process: -->
+        <!-- I added novalidate to disable the browser's default validation. -->
+        <!-- I want JavaScript to handle the validation and display my own error messages. -->
+        <!-- I also removed the HTML validation constraints and added error containers. -->
+
+        <form id="jobDecisionForm" novalidate>
+
+            <input type="hidden" id="entryId">
+
+            <fieldset>
+                <legend>Job Information</legend>
+
+                <div class="form-group">
+                    <label for="jobTitle">Job Title:</label>
+                    <input type="text" id="jobTitle" placeholder="e.g., IT Help Desk Technician">
+
+                    <!-- Step 6: Job Title error message -->
+                    <span id="jobTitleError" class="error-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="hourlyPay">Hourly Pay:</label>
+
+                    <!-- Step 6: Removed min="0" for custom validation -->
+                    <input type="number" id="hourlyPay" placeholder="e.g., 25">
+
+                    <!-- Step 6: Hourly Pay error message -->
+                    <span id="hourlyPayError" class="error-message"></span>
+                </div>
+
+                <!-- Step 5: Job Location -->
+                <!-- My thought process: Rio explained that a controlled input is better for decision logic. -->
+                <!-- I used radio buttons. -->
+                <!-- This will prevent users from typing the same city differently. -->
+
+                <div class="form-group">
+                    <p class="radio-group-heading">Choose the job location:</p>
+
+                    <div class="radio-group">
+
+                        <label for="locationFresno">
+                            <input type="radio" id="locationFresno" name="jobLocation" value="fresno">
+                            Fresno
+                        </label>
+
+                        <label for="locationModesto">
+                            <input type="radio" id="locationModesto" name="jobLocation" value="modesto">
+                            Modesto
+                        </label>
+
+                        <label for="locationMerced">
+                            <input type="radio" id="locationMerced" name="jobLocation" value="merced">
+                            Merced
+                        </label>
+
+                        <label for="locationOther">
+                            <input type="radio" id="locationOther" name="jobLocation" value="other">
+                            Other
+                        </label>
+
+                    </div>
+
+                    <!-- Step 6: Job Location error message -->
+                    <span id="jobLocationError" class="error-message"></span>
+                </div>
+
+            </fieldset>
+
+            <fieldset>
+                <legend>Work Type</legend>
+
+                <div class="form-group">
+                    <p class="radio-group-heading">Choose the work type:</p>
+
+                    <div class="radio-group">
+
+                        <!-- Step 6: Removed checked so the user must select a work type -->
+                        <label for="workRemote">
+                            <input type="radio" id="workRemote" name="workType" value="remote">
+                            Remote
+                        </label>
+
+                        <label for="workHybrid">
+                            <input type="radio" id="workHybrid" name="workType" value="hybrid">
+                            Hybrid
+                        </label>
+
+                        <label for="workOnsite">
+                            <input type="radio" id="workOnsite" name="workType" value="onsite">
+                            On-site
+                        </label>
+
+                    </div>
+
+                    <!-- Step 6: Work Type error message -->
+                    <span id="workTypeError" class="error-message"></span>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Experience Match</legend>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="entryLevelFriendly">
+
+                    <label for="entryLevelFriendly">
+                        This job is entry-level friendly
+                    </label>
+                </div>
+
+                <!-- Step 6: This checkbox is optional. -->
+                <span id="entryLevelFriendlyError" class="error-message"></span>
+            </fieldset>
+
+            <button type="submit" id="submitButton">
+                Check Opportunity
+            </button>
+
+            <button type="button" id="clearFormButton" class="secondary-button">
+                Clear Form
+            </button>
+
+        </form>
+
+        <section id="results" class="results-container" style="display: none;">
+
+            <h2>Current Job Opportunity:</h2>
+
+            <div id="breakdown">
+
+                <h3>Details:</h3>
+
+                <ul>
+                    <li id="jobTitleDisplay">Job Title:</li>
+                    <li id="hourlyPayDisplay">Hourly Pay:</li>
+                    <li id="jobLocationDisplay">Job Location:</li>
+                    <li id="workTypeDisplay">Work Type:</li>
+                    <li id="entryLevelDisplay">Entry-Level Friendly:</li>
+                    <li id="decisionDisplay">Decision:</li>
+                </ul>
+
+            </div>
+
+        </section>
+
+        <section id="history-section">
+            <h2>Job Opportunity History</h2>
+
+            <table id="history-table" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Job Title</th>
+                        <th>Hourly Pay</th>
+                        <th>Job Location</th>
+                        <th>Work Type</th>
+                        <th>Entry-Level Friendly</th>
+                        <th>Decision</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="history-list">
+                </tbody>
+            </table>
+            <p id="no-entries-message">No entries saved yet</p>
+        </section>
+
+    </main>
+</body>
+
+</html>

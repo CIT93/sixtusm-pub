@@ -1,0 +1,327 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #F4F7FB;
+    color: #1F2937;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 750px;
+    box-sizing: border-box;
+}
+
+h1,
+h2,
+h3 {
+    color: #2563EB;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+p {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #1F2937;
+}
+
+form {
+    margin-top: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #DBEAFE;
+    margin-bottom: 20px;
+}
+
+fieldset {
+    border: 1px solid #DBEAFE;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 30px;
+    background-color: #DBEAFE;
+}
+
+legend {
+    font-weight: bold;
+    color: #2563EB;
+    padding: 0 15px;
+    font-size: 1.15em;
+}
+
+.form-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #1F2937;
+}
+
+.radio-group-heading {
+    text-align: left;
+    font-weight: 600;
+    color: #1F2937;
+    margin-bottom: 10px;
+    margin-top: 0;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #2563EB;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1em;
+    background-color: #FFFFFF;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="number"]:focus {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    outline: none;
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.radio-group label {
+    font-weight: normal;
+    margin-bottom: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.radio-group input[type="radio"] {
+    margin-right: 5px;
+    width: 18px;
+    height: 18px;
+    accent-color: #2563EB;
+}
+
+.checkbox-group label {
+    font-weight: normal;
+    margin-bottom: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 12px;
+    width: 20px;
+    height: 20px;
+    accent-color: #2563EB;
+}
+
+button[type="submit"],
+.secondary-button {
+    display: inline-block;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 15px;
+    margin-right: 10px;
+}
+
+button[type="submit"] {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    width: auto;
+}
+
+button[type="submit"]:hover {
+    background-color: #1F2937;
+    transform: translateY(-2px);
+}
+
+button[type="submit"]:active {
+    background-color: #1F2937;
+    transform: translateY(0);
+}
+
+.secondary-button {
+    background-color: #1F2937;
+    color: #FFFFFF;
+}
+
+.secondary-button:hover {
+    background-color: #2563EB;
+    transform: translateY(-2px);
+}
+
+.results-container {
+    margin-top: 40px;
+    padding: 30px;
+    border: 1px solid #2563EB;
+    border-radius: 10px;
+    background-color: #DBEAFE;
+    text-align: center;
+    box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+.highlight-total {
+    font-size: 2.5em;
+    font-weight: bolder;
+    color: #2563EB;
+    margin-top: 15px;
+    margin-bottom: 25px;
+    display: block;
+}
+
+#breakdown {
+    text-align: left;
+    margin-top: 25px;
+    border-top: 1px dashed #2563EB;
+    padding-top: 20px;
+}
+
+#breakdown h3 {
+    text-align: left;
+    margin-bottom: 15px;
+    color: #2563EB;
+}
+
+#breakdown ul {
+    list-style-type: disc;
+    padding-left: 25px;
+    margin: 0;
+}
+
+#breakdown ul li {
+    margin-bottom: 10px;
+    font-size: 1.1em;
+    color: #1F2937;
+}
+
+.note {
+    font-size: 0.9em;
+    color: #1F2937;
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    .highlight-total {
+        font-size: 2em;
+    }
+
+    button[type="submit"],
+    .secondary-button {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+
+    .radio-group {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+
+    legend {
+        font-size: 1em;
+    }
+
+    fieldset {
+        padding: 15px;
+    }
+
+    .highlight-total {
+        font-size: 1.8em;
+    }
+
+    #breakdown ul {
+        padding-left: 20px;
+    }
+}
+
+Job Opportunity History Table #history-section {
+    margin-top: 30px;
+}
+
+#history-section h2 {
+    text-align: center;
+    color: #2563eb;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,
+td {
+    border: 1px solid #ffffff;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+td {
+    background-color: #f8fafc;
+}
+
+/* Step 6 - Phase 3: Error State Styling */
+
+/* My thought process:
+   During my Phase 2 testing, the error messages appeared,
+   but they looked like regular text.
+   I decided to use red text and bold font so users
+   can easily identify their mistakes and know
+   which inputs need to be corrected.
+*/
+
+.error-message {
+    color: red;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
