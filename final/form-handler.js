@@ -22,100 +22,21 @@ const workTypeRadios = jobDecisionForm.querySelectorAll('input[name="workType"]'
 // References the Entry-Level Friendly checkbox.
 const entryLevelFriendlyInput = jobDecisionForm.querySelector('#entryLevelFriendly');
 
-// Step 6 - Phase 2: Custom Form Validation
+// Step 6 - Correction Based on Rio's Feedback
 
 // My thought process:
-// In Phase 1, I disabled the browser's default validation
-// and added error message containers to my HTML.
-// When I tested the empty form, I noticed that the app
-// accepted and saved incomplete job information.
-// I want to prevent this by using JavaScript to validate
-// the inputs before saving any job opportunity.
-// My first step is to reference the error message containers
-// so I can display custom error messages when needed.
-// I am using our Carbon Footprint Calculator as a guide
-// and following the validation rules I planned in my README.
-
-// References the error message containers.
-const jobTitleError = jobDecisionForm.querySelector('#jobTitleError');
-const hourlyPayError = jobDecisionForm.querySelector('#hourlyPayError');
-const jobLocationError = jobDecisionForm.querySelector('#jobLocationError');
-const workTypeError = jobDecisionForm.querySelector('#workTypeError');
-
-// Step 6 - Clear Error Messages
-
-// My thought process:
-// I remember from our Carbon Footprint Calculator that
-// old error messages need to be cleared before validating
-// the form again.
-// If the user corrects an input and submits the form,
-// I do not want the previous error message to remain.
-// I decided to create a separate function so I can reuse
-// it during validation and when clearing the form.
-
-// Clears all previous validation error messages.
-const clearErrorMessages = () => {
-    jobTitleError.textContent = '';
-    hourlyPayError.textContent = '';
-    jobLocationError.textContent = '';
-    workTypeError.textContent = '';
-};
-
-// Step 6 - Phase 2: Custom Validation Rules
-
-// My thought process:
-// In my Step 5 README, I planned the validation rules
-// for my IT Job Opportunity Decision Helper.
-// I want to make sure the information entered by the user
-// is valid before the app makes a decision or saves an entry.
+// My original thought was to keep the form validation
+// inside form-handler.js because this module handles
+// the form inputs.
 //
-// I decided to follow the same approach we used in our
-// Carbon Footprint Calculator by using a boolean variable
-// and separate if statements for each validation rule.
+// After receiving feedback from Rio, I went back to
+// review our Carbon Footprint Calculator and noticed
+// that the validation logic was located inside app.js.
 //
-// I am using separate if statements because I want the user
-// to see all the errors at once instead of one at a time.
-// If any input fails validation, isValid will become false.
-
-export const validateForm = (formData) => {
-
-    // Clear previous error messages before validating.
-    clearErrorMessages();
-
-    let isValid = true;
-
-    // Rule 1: Job Title must contain at least 3 characters.
-    if (formData.jobTitle.length < 3) {
-        jobTitleError.textContent = 'Please enter a job title with at least 3 characters.';
-        isValid = false;
-    }
-
-    // Rule 2: Hourly Pay must be greater than $0
-    // and no more than $200.
-    if (formData.hourlyPay <= 0 || formData.hourlyPay > 200) {
-        hourlyPayError.textContent = 'Please enter an hourly pay greater than $0 and no more than $200.';
-        isValid = false;
-    }
-
-    // Rule 3: Job Location must be selected.
-    // I changed this rule from text input validation
-    // to radio button validation based on Rio's feedback.
-    if (!formData.jobLocation) {
-        jobLocationError.textContent = 'Please select a job location.';
-        isValid = false;
-    }
-
-    // Rule 4: Work Type must be selected.
-    if (!formData.workType) {
-        workTypeError.textContent = 'Please select a work type: Remote, Hybrid, or On-site.';
-        isValid = false;
-    }
-
-    // Entry-Level Friendly is optional,
-    // so no validation rule is needed.
-
-    return isValid;
-};
+// I am keeping form-handler.js responsible for collecting,
+// populating, and clearing the form inputs.
+// I am not changing my original validation rules
+// or adding any new functionality.
 
 // Gets the value of the selected radio button.
 const getSelectedRadioValue = (radioButtons) => {
@@ -171,17 +92,21 @@ export const getFormInputs = () => {
 // I noticed that clearing the form inputs alone is not enough.
 // The custom error messages also need to disappear when
 // the user clicks the Clear Form button.
-// Instead of repeating the same code, I decided to reuse
-// my clearErrorMessages() function from Phase 2.
-// This keeps my code organized and avoids duplication.
+//
+// In my original implementation, I called clearErrorMessages()
+// inside the clearForm function.
+//
+// After receiving Rio's feedback, I moved clearErrorMessages()
+// into app.js. It is now called from app.js when the form
+// is cleared or successfully submitted.
+//
+// This follows the structure of our Carbon Footprint Calculator
+// and keeps the form handling and validation logic separate.
 
 // Clears all form inputs and resets the submit button.
 export const clearForm = () => {
     jobDecisionForm.reset();
     entryLevelFriendlyInput.checked = false;
-
-    // Clear all custom validation error messages.
-    clearErrorMessages();
 
     submitButton.textContent = 'Check Opportunity';
     entryIdInput.value = '';
@@ -189,7 +114,7 @@ export const clearForm = () => {
     console.log('Form cleared');
 };
 
-// Step 6 - Phase 3: Testing and Results
+// Step 6 - Phase 3: Original Testing and Results
 
 // My thought process:
 // I tested the error state by submitting an empty form.
@@ -202,5 +127,6 @@ export const clearForm = () => {
 // disappeared, and my saved job opportunities remained
 // in the history table.
 //
-// This helped me understand how reusing clearErrorMessages()
-// allows me to clear validation errors without repeating code.
+// After moving the validation logic into app.js,
+// I need to repeat these tests to make sure everything
+// still works as expected.
